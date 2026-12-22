@@ -1,6 +1,5 @@
 # Current Plan
 
-Written by **Opus (Architect)**. Workers (`Sonnet` / `Gemini Hydrogen`) execute one step at a time and mark status.
-
-## Active Steps
-- [ ] **Step 1:** *Waiting for task brief from user & Opus.*
+- [x] Step 1: `index.html` з референсу, особисті дані прибрано, посилання `?hours=` / `?ot=`, тести.
+- [ ] Step 2: GitHub-репозиторій від користувача → commit, push, увімкнути Pages.
+- [ ] Step 3: налаштувати команду на iPhone (README), перенести дані з `my-data.json`.

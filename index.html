@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моя зарплата</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Зарплата">
+<meta name="theme-color" content="#0e1116">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1116;--ink:#f2f4f7;--card:#171c24;--mute:#8b96a8;--line:#2a3240;--hot:#c6f432;--night:#2b3656;--on:#10140a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:34px;margin:0}
+.nav{display:flex;align-items:center;gap:6px}
+.nav b{font-family:"Space Grotesk",system-ui,sans-serif;min-width:9.5em;text-align:center}
+.nav button{width:44px;padding:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0}
+.fig{background:var(--card);border-radius:16px;padding:14px 16px}
+.fig .big{font-size:34px;margin:2px 0}
+.fig.main{background:var(--hot);color:var(--on)}
+.fig small{opacity:.75;font-size:14px}
+.sub{grid-column:1/-1;font-size:14px;color:var(--mute);margin:-4px 0 0}
+#toast{background:var(--hot);color:var(--on);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-weight:600}
+</style>
+<main>
+<header>
+  <h1>Моя зарплата</h1>
+  <div class="nav"><button id="prev" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="next" aria-label="Наступний місяць">›</button></div>
+</header>
+<p id="toast" hidden></p>
+<section class="figs">
+  <div class="fig main"><small>Зароблено до сьогодні</small><div class="big" id="earned"></div><small id="earnedSub"></small></div>
+  <div class="fig"><small>Прогноз за місяць</small><div class="big" id="forecast"></div><small id="forecastSub"></small></div>
+  <p class="sub" id="store">Завантаження…</p>
+</section>
+
+<style>
+.wk,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wk div{font-size:13px;color:var(--mute);text-align:center;padding-bottom:4px}
+.cal button{min-height:66px;padding:6px 1px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:12px;position:relative;line-height:1.1}
+.cal button.n{background:var(--night);color:#dff1f7;border-color:var(--night)}
+.cal button.off{background:transparent;color:var(--mute);border-style:dashed}
+.cal button.today{outline:3px solid var(--hot);outline-offset:1px}
+.cal button.ed::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.cal .d{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:17px}
+.cal .t{font-size:12px;opacity:.85;white-space:nowrap}
+.cal .p{font-size:13px;font-weight:600}
+.cal .blank{visibility:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+</style>
+<section>
+  <div class="wk"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i style="background:var(--card)"></i>Денна</span><span><i style="background:var(--night)"></i>Нічна</span><span><i style="background:var(--hot);border-color:var(--hot);border-radius:50%"></i>Змінено вручну</span><span>Г = години в цю дату</span></div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #0005;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;z-index:5;max-width:720px;margin:0 auto}
+.sheet[hidden]{display:none}
+.sheet h2{font-size:22px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sheet h2 span{color:var(--hot)}
+.sheet h3{font-size:15px;margin:16px 0 6px;color:var(--mute);font-family:Inter,system-ui,sans-serif;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg button[aria-pressed=true]{background:var(--hot);color:var(--on);border-color:var(--hot);font-weight:600}
+.sum{font:700 40px/1.1 "Space Grotesk",system-ui,sans-serif;margin:10px 0 0}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:10px 0 4px}
+.bar i{display:block}
+.endl{margin:14px 0 0}.endl b{font:700 26px "Space Grotesk",system-ui,sans-serif}
+input[type=range]{padding:0;border:0;background:none;height:44px;accent-color:var(--hot)}
+.sheet details{background:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{font-size:14px;color:var(--mute);display:block}
+input,select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);margin-top:4px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--hot)}
+.chk{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+.bd{list-style:none;margin:0;padding:0;font-size:14px}
+.bd li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bd li b{font-weight:600}
+.bd li small{grid-column:1/-1;color:var(--mute)}
+.bd li.tot{border:0;font-weight:700;font-size:16px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.go{background:var(--hot)!important;color:var(--on)!important;font-weight:600;border-color:var(--hot)!important;flex:1}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+#wTimes[hidden],#wOff[hidden]{display:none}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Редагування дня">
+  <h2><b id="sTitle"></b></h2>
+  <div class="sum" id="sPay"></div>
+  <p class="hint" id="sHrs"></p>
+
+  <div class="seg" id="sSt" style="margin-top:12px"><button data-v="day">Денна</button><button data-v="night">Нічна</button><button data-v="off">Вихідний</button><button data-v="sick">Лікарняний</button><button data-v="vac">Відпустка</button></div>
+
+  <div id="wTimes">
+    <div class="bar" aria-hidden="true"><i id="bNorm" style="background:#5b6b82"></i><i id="bOver" style="background:var(--hot)"></i></div>
+    <p class="endl">Закінчив о <b id="sEnd"></b></p>
+    <input type="range" id="fLen" min="0.5" max="24" step="0.25" aria-label="Тривалість зміни, годин">
+    <label class="chk"><input type="checkbox" id="fHol">Подвійна ставка 2×</label>
+  </div>
+  <p class="hint" id="wOff" hidden>Лікарняні й відпускні не рахуються автоматично. Впиши суму в «Бонус та інше».</p>
+
+  <details id="more">
+    <summary>Бонус та інше</summary>
+    <div class="grid">
+      <label>Бонус або інша сума, zł<input id="fPr" type="number" inputmode="decimal" step="1" min="0" placeholder="0"></label>
+      <label>Екстра % до надгодин<input id="fXp" type="number" inputmode="decimal" step="10" min="0" placeholder="0"></label>
+      <label>Початок<input id="fS" type="time" step="900"></label>
+      <label>Кінець<input id="fE" type="time" step="900"></label>
+    </div>
+  </details>
+  <details>
+    <summary>Як порахувано</summary>
+    <ul class="bd" id="bd"></ul>
+  </details>
+
+  <div class="acts"><button class="go" id="sSave">Зберегти</button><button id="sReset">Як стандарт</button><button id="sClose">Закрити</button></div>
+</div>
+
+<style>
+details{background:var(--card);border-radius:16px;padding:4px 16px;margin-top:22px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details .grid{padding-bottom:16px}
+.days{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.days label{display:flex;align-items:center;background:var(--bg);border-radius:10px;padding:0 8px;min-height:40px;color:var(--ink);font-size:14px}
+.days input{width:18px;height:18px;min-height:18px;margin:0 4px 0 0}
+.rules{font-size:14px;color:var(--mute);margin:16px 0 0;padding-left:18px}
+.rules li{margin:4px 0}
+</style>
+<details id="set">
+  <summary>Налаштування і правила</summary>
+  <div class="grid">
+    <label>Ставка, zł/год<input id="cRate" type="number" inputmode="decimal" step="0.1"></label>
+    <label>Нічна доплата 22–6, zł/год<input id="cNb" type="number" inputmode="decimal" step="0.1"></label>
+    <label>Доплата до подвійних годин, zł/год<input id="cAdd" type="number" inputmode="decimal" step="0.5"></label>
+    <label>Надгодини після, год<input id="cStd" type="number" inputmode="decimal" step="0.5"></label>
+    <label style="grid-column:1/-1">Цей тиждень у мене<select id="cAt"><option value="d">Денні зміни</option><option value="n">Нічні зміни</option></select></label>
+    <div style="grid-column:1/-1"><label>У денний тиждень працюю (06:00–18:00)</label><div class="days" id="cPd"></div></div>
+    <div style="grid-column:1/-1"><label>У нічний тиждень починаю зміну (18:00–06:00)</label><div class="days" id="cPn"></div></div>
+    <button class="go" id="cSave" style="grid-column:1/-1">Зберегти налаштування</button>
+    <label style="grid-column:1/-1">Резервна копія (скопіюй і збережи в Нотатках; щоб відновити, встав сюди)<textarea id="bk" rows="4" style="width:100%;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);margin-top:4px"></textarea></label>
+    <button id="bkCopy">Скопіювати копію</button><button id="bkLoad">Відновити з тексту</button>
+    <button id="bkClear" style="grid-column:1/-1;color:var(--hot)">Почати з нуля (стерти всі дні)</button>
+  </div>
+</details>
+<ul class="rules">
+  <li>Звичайна година: ставка (34,5 zł).</li>
+  <li>Години з 22:00 до 6:00: + нічна доплата (3 zł), і в звичайні, і в подвійні години.</li>
+  <li>Подвоюється тільки ставка 34,5. Доплати агенції додаються один раз і не подвоюються: +3 за ніч, +5 за вихідний, +5 за надгодину (після 12-ї години зміни). Субота вдень 74 zł, надгодина в суботу 79 zł, надгодина в будній день 74 zł, уночі до кожної +3.</li>
+  <li>Кожен день у календарі показує години, відпрацьовані саме в цю дату: нічна з неділі на понеділок дає 6 год у неділю і 6 год у понеділок. Натисни на будь-який із цих днів, щоб змінити всю зміну.</li>
+  <li>Усі суми брутто.</li>
+</ul>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const MON=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const MONg=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const WD=['нд','пн','вт','ср','чт','пт','сб'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const zl=v=>(Math.round(v*100)/100).toLocaleString('uk-UA',{maximumFractionDigits:2})+' zł';
+const zl0=v=>Math.round(v).toLocaleString('uk-UA')+' zł';
+const num=(v,f)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:f};
+const tm=s=>{const[a,b]=String(s||'0:0').split(':').map(Number);return (a||0)*60+(b||0)};
+const hm=m=>pad(Math.floor(((m%1440)+1440)%1440/60))+':'+pad(((m%60)+60)%60);
+const short=s=>String(+s.slice(0,2))+(s.slice(3)!=='00'?':'+s.slice(3):'');
+const today=new Date();const todayK=key(today);
+
+const DEF={v:3,rate:34.5,nb:3,add:5,std:12,anchor:'2026-12-14',at:'n',pd:[1,2,3,4,5],pn:[0,1,2,3,4,5],holidays:['2026-12-24','2026-12-25','2026-12-26','2026-12-27']};
+let cfg={...DEF};let days={};let view=new Date(today.getFullYear(),today.getMonth(),1);
+let stored=null;try{stored=JSON.parse(localStorage.getItem('zp3')||'null')}catch(e){}
+if(stored&&stored.cfg?.v===3){cfg={...DEF,...stored.cfg};days=stored.days||{}}
+const cache=()=>{try{localStorage.setItem('zp3',JSON.stringify({cfg,days}))}catch(e){}};
+if(!stored)cache();
+const STORE_TEXT=()=>'Дані зберігаються тільки на цьому телефоні. Раз на тиждень роби резервну копію в налаштуваннях.';
+
+function typeOf(d){if(d.getDay()===0)d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);const w=Math.round((monday(d)-parse(cfg.anchor))/(7*864e5));return ((w%2)+2)%2===0?cfg.at:(cfg.at==='d'?'n':'d')}
+function defs(k){const d=parse(k),wd=d.getDay(),ty=typeOf(d);const on=(ty==='d'?cfg.pd:cfg.pn).includes(wd);
+  return{st:on?'work':'off',s:ty==='d'?'06:00':'18:00',e:ty==='d'?'18:00':'06:00',hol:false,xp:0,pr:0}}
+function full(k){return{...defs(k),...(days[k]||{})}}
+function span(r){const s=tm(r.s);let e=tm(r.e);if(e<=s)e+=1440;return[s,e]}
+function calc(k,r){r=r||full(k);const out={total:+r.pr||0,hours:0,parts:[]};if(r.st!=='work')return out;
+  const wd0=parse(k).getDay();const[s,e]=span(r);const R=+cfg.rate,dbl=R*2+ +cfg.add,xp=R*(+r.xp||0)/100;let cur=null;
+  for(let m=s;m<e;m+=15){const off=Math.floor(m/1440),clk=m%1440,wd=(wd0+off)%7;
+    const hd=r.hol||cfg.holidays.includes(addDays(k,off)),we=hd||wd===0||wd===6,ov=(m-s)>=cfg.std*60,ni=clk>=1320||clk<360;
+    const isD=we||ov;const ad=(we?+cfg.add:0)+(ov?+cfg.add:0);const rate=(isD?R*2+ad+xp:R)+(ni?+cfg.nb:0);
+    const lab=(isD?[we?(hd?'свято':(wd===6?'субота':'неділя')):'',ov?'надгодини':''].filter(Boolean).join(' + ')+': ставка × 2'+(we?' + '+cfg.add:'')+(ov?' + '+cfg.add:''):'звичайні')+(ni?', ніч +'+cfg.nb:'')+(isD&&xp?', екстра '+r.xp+'%':'');
+    if(cur&&cur.lab===lab&&cur.rate===rate&&cur.to===m&&cur.off===off)cur.to=m+15;else{cur={from:m,to:m+15,rate,lab,off};out.parts.push(cur)}}
+  for(const p of out.parts){p.h=(p.to-p.from)/60;p.sum=p.h*p.rate;out.total+=p.sum;out.hours+=p.h}
+  return out}
+const pay=(k,r)=>calc(k,r).total;
+
+const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+function perDay(from,to){const map={};const add=(k,h,s,night)=>{const x=map[k]||(map[k]={h:0,s:0,n:false});x.h+=h;x.s+=s;if(night)x.n=true};
+  for(let k=addDays(from,-1);k<=to;k=addDays(k,1)){const r=full(k);const c=calc(k,r);const night=r.st==='work'&&tm(r.s)>=720;
+    if(+r.pr)add(k,0,+r.pr,false);
+    for(const p of c.parts)add(addDays(k,p.off),p.h,p.sum,night)}
+  return map}
+function render(){
+  const y=view.getFullYear(),m=view.getMonth();
+  $('mon').textContent=MON[m]+' '+y;
+  const n=new Date(y,m+1,0).getDate();const lead=(new Date(y,m,1).getDay()+6)%7;
+  const k1=y+'-'+pad(m+1)+'-01',kN=y+'-'+pad(m+1)+'-'+pad(n);const map=perDay(k1,kN);
+  let html='';for(let i=0;i<lead;i++)html+='<button class="blank" tabindex="-1" aria-hidden="true"></button>';
+  let earned=0,fc=0,dn=0,dDone=0,hrs=0;
+  for(let i=1;i<=n;i++){
+    const k=y+'-'+pad(m+1)+'-'+pad(i);const r=full(k);const x=map[k]||{h:0,s:0,n:false};fc+=x.s;
+    if(k<=todayK){earned+=x.s;hrs+=x.h;if(x.h)dDone++}
+    if(x.h)dn++;
+    const cls=[x.h?(x.n?'n':''):'off',k===todayK?'today':'',(days[k]||days[addDays(k,-1)])?'ed':''].join(' ');
+    const t=x.h?(x.n?'Н ':'Д ')+(Math.round(x.h*4)/4)+' г':(r.st==='sick'?'L4':r.st==='vac'?'відп':'вих');
+    html+='<button class="'+cls+'" data-k="'+k+'" aria-label="'+i+' '+MONg[m]+', '+Math.round(x.s)+' злотих"><span class="d">'+i+'</span><span class="t">'+t+'</span><span class="p">'+(x.s?Math.round(x.s):'')+'</span></button>';
+  }
+  $('cal').innerHTML=html;
+  const past=kN<todayK,future=k1>todayK;
+  $('earned').textContent=future?'0 zł':zl0(earned);
+  $('earnedSub').textContent=future?'місяць ще не почався':(past?'місяць завершено':dDone+' робочих днів · '+hrs+' год');
+  $('forecast').textContent=zl0(fc);
+  $('forecastSub').textContent=dn+' робочих днів, якщо далі все за графіком';
+  $('store').textContent=STORE_TEXT();
+}
+
+let cur=null,edit=null;
+function seg(id,v){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+function fill(){const w=edit.st==='work';seg('sSt',w?(edit.s==='06:00'?'day':edit.s==='18:00'?'night':''):edit.st);
+  $('wTimes').hidden=!w;$('wOff').hidden=w||edit.st==='off';
+  $('fS').value=edit.s;$('fE').value=edit.e;$('fHol').checked=!!edit.hol;$('fXp').value=edit.xp||'';$('fPr').value=edit.pr||'';live()}
+function read(){edit.s=$('fS').value||edit.s;edit.e=$('fE').value||edit.e;edit.hol=$('fHol').checked;edit.xp=num($('fXp').value,0);edit.pr=num($('fPr').value,0)}
+function live(){title();const c=calc(cur,edit);$('sPay').textContent=zl(c.total);
+  const[a0,b0]=span(edit),len=edit.st==='work'?(b0-a0)/60:0,over=Math.max(len-cfg.std,0);
+  $('sHrs').textContent=len?len+' год'+(over?' · з них надгодин '+over:''):'';
+  $('fLen').value=len;$('sEnd').textContent=edit.e;
+  $('bNorm').style.width=Math.min(len,cfg.std)/24*100+'%';$('bOver').style.width=over/24*100+'%';const w0=parse(cur).getDay();
+  const ul=$('bd');ul.textContent='';
+  for(const p of c.parts){const li=document.createElement('li');
+    const a=document.createElement('b');a.textContent=WD[(w0+p.off)%7]+' '+hm(p.from)+'–'+(p.to%1440?hm(p.to):'24:00')+' · '+p.h+' год × '+zl(p.rate);
+    const b=document.createElement('span');b.textContent=zl(p.sum);
+    const s=document.createElement('small');s.textContent=p.lab;li.append(a,b,s);ul.append(li)}
+  if(+edit.pr){const li=document.createElement('li');const a=document.createElement('b');a.textContent='Бонус або інша сума';const b=document.createElement('span');b.textContent=zl(+edit.pr);li.append(a,b);ul.append(li)}
+  const li=document.createElement('li');li.className='tot';const a=document.createElement('span');a.textContent='Разом за '+c.hours+' год';const b=document.createElement('span');b.textContent=zl(c.total);li.append(a,b);ul.append(li)}
+function title(){const d=parse(cur);const[s,e]=span(edit);let txt=d.getDate()+' '+MONg[d.getMonth()]+', '+WD[d.getDay()];
+  if(edit.st==='work'&&e>1440){const d2=parse(addDays(cur,1));txt=WD[d.getDay()]+' '+d.getDate()+' → '+WD[d2.getDay()]+' '+d2.getDate()+' '+MONg[d2.getMonth()]}
+  $('sTitle').textContent=txt}
+function open(k){const r=full(k);const pk=addDays(k,-1),pr=full(pk);
+  if(r.st!=='work'&&pr.st==='work'&&span(pr)[1]>1440)k=pk;
+  cur=k;edit=full(k);$('more').open=!!(edit.pr||edit.xp);fill();$('sheet').hidden=false}
+function close(){$('sheet').hidden=true;cur=null}
+
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)open(b.dataset.k)});
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+$('sSt').onclick=e=>{const b=e.target.closest('button');if(!b)return;read();const v=b.dataset.v;
+  if(v==='day'){edit.st='work';edit.s='06:00';edit.e='18:00'}else if(v==='night'){edit.st='work';edit.s='18:00';edit.e='06:00'}else edit.st=v;fill()};
+$('fLen').oninput=()=>{read();edit.e=hm(tm(edit.s)+Math.round(+$('fLen').value*60));$('fE').value=edit.e;live()};
+for(const i of['fS','fE','fXp','fPr'])$(i).oninput=()=>{read();live()};
+$('fHol').onchange=()=>{read();live()};
+$('sClose').onclick=close;
+$('sReset').onclick=()=>{put(cur,null);close()};
+$('sSave').onclick=()=>{read();const df=defs(cur);const o={};
+  for(const f of['st','s','e','hol','xp','pr'])if((edit[f]||0)!==(df[f]||0))o[f]=edit[f];
+  if(o.st===undefined&&edit.st!=='work'){delete o.s;delete o.e}
+  put(cur,Object.keys(o).length?o:null);close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+
+function dayBoxes(id,arr){const el=$(id);el.textContent='';for(const w of[1,2,3,4,5,6,0]){const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.value=w;c.checked=arr.includes(w);l.append(c,WD[w]);el.append(l)}}
+const boxes=id=>[...$(id).querySelectorAll('input')].filter(c=>c.checked).map(c=>+c.value);
+function showCfg(){$('cRate').value=cfg.rate;$('cNb').value=cfg.nb;$('cAdd').value=cfg.add;$('cStd').value=cfg.std;$('cAt').value=typeOf(today);dayBoxes('cPd',cfg.pd);dayBoxes('cPn',cfg.pn)}
+$('cSave').onclick=()=>{cfg={...cfg,rate:num($('cRate').value,cfg.rate),nb:num($('cNb').value,cfg.nb),add:num($('cAdd').value,cfg.add),std:num($('cStd').value,cfg.std),anchor:key(monday(today)),at:$('cAt').value,pd:boxes('cPd'),pn:boxes('cPn')};
+  putCfg();$('set').open=false};
+
+// Shortcuts: ?hours=8 (усього годин за зміну), ?ot=6 або #ot-6 (надгодини понад норму)
+function shiftDay(now){const t=new Date(now);const yk=addDays(key(t),-1);const y=full(yk);
+  const night=y.st==='work'&&span(y)[1]>1440;
+  if(t.getHours()<12||(night&&t.getHours()<17))return yk;return key(t)}
+function fromLink(){const q=new URLSearchParams(location.search);const hs=/^#ot-(.+)$/.exec(location.hash||'');
+  const rawH=q.get('hours'),rawO=q.get('ot')??(hs?hs[1]:null);if(rawH===null&&rawO===null)return;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  const v=num(rawH??rawO,NaN);const total=rawH!==null?v:+cfg.std+v;
+  if(!(v>=0&&total>0&&total<=24)){toast('Не зрозумів кількість годин: '+(rawH??rawO));return}
+  const k=shiftDay(new Date());const r=full(k);
+  const o={...(days[k]||{}),st:'work',s:r.s,e:hm(tm(r.s)+Math.round(total*4)*15)};
+  put(k,o);view=new Date(parse(k).getFullYear(),parse(k).getMonth(),1);render();
+  toast('Записано '+calc(k).hours+' год, '+parse(k).getDate()+' '+MONg[parse(k).getMonth()]+' ('+zl0(pay(k))+')')}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;setTimeout(()=>{$('toast').hidden=true},7000)}
+addEventListener('hashchange',fromLink);
+
+function put(k,o){if(o)days[k]=o;else delete days[k];cache();render()}
+function putCfg(){cache();render();showCfg()}
+$('set').addEventListener('toggle',()=>{if($('set').open)$('bk').value=JSON.stringify({cfg,days})});
+$('bkCopy').onclick=async()=>{$('bk').value=JSON.stringify({cfg,days});$('bk').select();try{await navigator.clipboard.writeText($('bk').value);$('bkCopy').textContent='Скопійовано'}catch(e){$('bkCopy').textContent='Виділи й скопіюй вручну'}};
+let clr=0;
+$('bkLoad').onclick=()=>{try{const v=JSON.parse($('bk').value);if(!v||typeof v.days!=='object'||v.cfg?.v!==3)throw 0;cfg={...DEF,...v.cfg};days=v.days;cache();showCfg();render();$('bkLoad').textContent='Відновлено'}catch(e){$('bkLoad').textContent='Не той текст'}};
+$('bkClear').onclick=()=>{if(!clr){clr=1;$('bkClear').textContent='Натисни ще раз, щоб стерти';return}days={};cache();render();$('bkClear').textContent='Стерто';clr=0};
+showCfg();render();
+fromLink();
+}
+</script>
+</body>
+</html>
