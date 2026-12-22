@@ -111,21 +111,23 @@ input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0 8px 0 0;ver
 
   <div id="wTimes">
     <div class="bar" aria-hidden="true"><i id="bNorm" style="background:#5b6b82"></i><i id="bOver" style="background:var(--hot)"></i></div>
-    <p class="endl">Закінчив о <b id="sEnd"></b></p>
     <input type="range" id="fLen" min="0.5" max="24" step="0.25" aria-label="Тривалість зміни, годин">
+    <div class="grid">
+      <label>Почав<input id="fS" type="time" step="900"></label>
+      <label>Закінчив<input id="fE" type="time" step="900"></label>
+    </div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="fOvOn">Надгодини</label>
+    <div id="ovBox" hidden>
+      <p class="endl">Надгодин: <b id="sOv"></b></p>
+      <input type="range" id="fOv" min="0.25" max="12" step="0.25" aria-label="Кількість надгодин">
+      <label>Ставка за надгодину, zł<input id="fOr" type="number" inputmode="decimal" step="0.5" min="0" placeholder="як зазвичай"></label>
+    </div>
     <label class="chk"><input type="checkbox" id="fHol">Подвійна ставка 2×</label>
   </div>
-  <p class="hint" id="wOff" hidden>Лікарняні й відпускні не рахуються автоматично. Впиши суму в «Бонус та інше».</p>
+  <p class="hint" id="wOff" hidden>Лікарняні й відпускні не рахуються автоматично. Впиши суму в «Бонус».</p>
 
-  <details id="more">
-    <summary>Бонус та інше</summary>
-    <div class="grid">
-      <label>Бонус або інша сума, zł<input id="fPr" type="number" inputmode="decimal" step="1" min="0" placeholder="0"></label>
-      <label>Екстра % до надгодин<input id="fXp" type="number" inputmode="decimal" step="10" min="0" placeholder="0"></label>
-      <label>Початок<input id="fS" type="time" step="900"></label>
-      <label>Кінець<input id="fE" type="time" step="900"></label>
-    </div>
-  </details>
+  <label class="chk"><input type="checkbox" id="fPrOn">Бонус</label>
+  <div id="prBox" hidden><label>Сума бонусу, zł<input id="fPr" type="number" inputmode="decimal" step="1" min="0" placeholder="0"></label></div>
   <details>
     <summary>Як порахувано</summary>
     <ul class="bd" id="bd"></ul>
@@ -204,8 +206,8 @@ function calc(k,r){r=r||full(k);const out={total:+r.pr||0,hours:0,parts:[]};if(r
   const wd0=parse(k).getDay();const[s,e]=span(r);const R=+cfg.rate,dbl=R*2+ +cfg.add,xp=R*(+r.xp||0)/100;let cur=null;
   for(let m=s;m<e;m+=15){const off=Math.floor(m/1440),clk=m%1440,wd=(wd0+off)%7;
     const hd=r.hol||cfg.holidays.includes(addDays(k,off)),we=hd||wd===0||wd===6,ov=(m-s)>=cfg.std*60,ni=clk>=1320||clk<360;
-    const isD=we||ov;const ad=(we?+cfg.add:0)+(ov?+cfg.add:0);const rate=(isD?R*2+ad+xp:R)+(ni?+cfg.nb:0);
-    const lab=(isD?[we?(hd?'свято':(wd===6?'субота':'неділя')):'',ov?'надгодини':''].filter(Boolean).join(' + ')+': ставка × 2'+(we?' + '+cfg.add:'')+(ov?' + '+cfg.add:''):'звичайні')+(ni?', ніч +'+cfg.nb:'')+(isD&&xp?', екстра '+r.xp+'%':'');
+    const own=ov&&+r.or>0;const isD=we||ov;const ad=(we?+cfg.add:0)+(ov?+cfg.add:0);const rate=own?+r.or:(isD?R*2+ad+xp:R)+(ni?+cfg.nb:0);
+    const lab=own?'надгодини: своя ставка':(isD?[we?(hd?'свято':(wd===6?'субота':'неділя')):'',ov?'надгодини':''].filter(Boolean).join(' + ')+': ставка × 2'+(we?' + '+cfg.add:'')+(ov?' + '+cfg.add:''):'звичайні')+(ni?', ніч +'+cfg.nb:'')+(isD&&xp?', екстра '+r.xp+'%':'');
     if(cur&&cur.lab===lab&&cur.rate===rate&&cur.to===m&&cur.off===off)cur.to=m+15;else{cur={from:m,to:m+15,rate,lab,off};out.parts.push(cur)}}
   for(const p of out.parts){p.h=(p.to-p.from)/60;p.sum=p.h*p.rate;out.total+=p.sum;out.hours+=p.h}
   return out}
@@ -245,12 +247,13 @@ let cur=null,edit=null;
 function seg(id,v){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)}
 function fill(){const w=edit.st==='work';seg('sSt',w?(edit.s==='06:00'?'day':edit.s==='18:00'?'night':''):edit.st);
   $('wTimes').hidden=!w;$('wOff').hidden=w||edit.st==='off';
-  $('fS').value=edit.s;$('fE').value=edit.e;$('fHol').checked=!!edit.hol;$('fXp').value=edit.xp||'';$('fPr').value=edit.pr||'';live()}
-function read(){edit.s=$('fS').value||edit.s;edit.e=$('fE').value||edit.e;edit.hol=$('fHol').checked;edit.xp=num($('fXp').value,0);edit.pr=num($('fPr').value,0)}
+  $('fS').value=edit.s;$('fE').value=edit.e;$('fHol').checked=!!edit.hol;$('fOr').value=edit.or||'';$('fPr').value=edit.pr||'';$('fPrOn').checked=!!edit.pr;$('prBox').hidden=!edit.pr;live()}
+function read(){edit.s=$('fS').value||edit.s;edit.e=$('fE').value||edit.e;edit.hol=$('fHol').checked;edit.or=num($('fOr').value,0);edit.pr=$('fPrOn').checked?num($('fPr').value,0):0}
 function live(){title();const c=calc(cur,edit);$('sPay').textContent=zl(c.total);
   const[a0,b0]=span(edit),len=edit.st==='work'?(b0-a0)/60:0,over=Math.max(len-cfg.std,0);
   $('sHrs').textContent=len?len+' год'+(over?' · з них надгодин '+over:''):'';
-  $('fLen').value=len;$('sEnd').textContent=edit.e;
+  $('fLen').value=len;$('fE').value=edit.e;
+  $('fOvOn').checked=over>0;$('ovBox').hidden=!over;$('fOv').value=over;$('sOv').textContent=over+' год';
   $('bNorm').style.width=Math.min(len,cfg.std)/24*100+'%';$('bOver').style.width=over/24*100+'%';const w0=parse(cur).getDay();
   const ul=$('bd');ul.textContent='';
   for(const p of c.parts){const li=document.createElement('li');
@@ -264,7 +267,7 @@ function title(){const d=parse(cur);const[s,e]=span(edit);let txt=d.getDate()+' 
   $('sTitle').textContent=txt}
 function open(k){const r=full(k);const pk=addDays(k,-1),pr=full(pk);
   if(r.st!=='work'&&pr.st==='work'&&span(pr)[1]>1440)k=pk;
-  cur=k;edit=full(k);$('more').open=!!(edit.pr||edit.xp);fill();$('sheet').hidden=false}
+  cur=k;edit=full(k);fill();$('sheet').hidden=false}
 function close(){$('sheet').hidden=true;cur=null}
 
 $('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)open(b.dataset.k)});
@@ -272,13 +275,17 @@ $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);ren
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
 $('sSt').onclick=e=>{const b=e.target.closest('button');if(!b)return;read();const v=b.dataset.v;
   if(v==='day'){edit.st='work';edit.s='06:00';edit.e='18:00'}else if(v==='night'){edit.st='work';edit.s='18:00';edit.e='06:00'}else edit.st=v;fill()};
-$('fLen').oninput=()=>{read();edit.e=hm(tm(edit.s)+Math.round(+$('fLen').value*60));$('fE').value=edit.e;live()};
-for(const i of['fS','fE','fXp','fPr'])$(i).oninput=()=>{read();live()};
+$('fLen').oninput=()=>{read();edit.e=hm(tm(edit.s)+Math.round(+$('fLen').value*60));live()};
+const setLen=n=>{read();edit.e=hm(tm(edit.s)+Math.round(n*60));live()};
+$('fOv').oninput=()=>setLen(+cfg.std+ +$('fOv').value);
+$('fOvOn').onchange=()=>{const on=$('fOvOn').checked;if(!on)$('fOr').value='';setLen(on?+cfg.std+2:+cfg.std)};
+$('fPrOn').onchange=()=>{$('prBox').hidden=!$('fPrOn').checked;read();live()};
+for(const i of['fS','fE','fOr','fPr'])$(i).oninput=()=>{read();live()};
 $('fHol').onchange=()=>{read();live()};
 $('sClose').onclick=close;
 $('sReset').onclick=()=>{put(cur,null);close()};
 $('sSave').onclick=()=>{read();const df=defs(cur);const o={};
-  for(const f of['st','s','e','hol','xp','pr'])if((edit[f]||0)!==(df[f]||0))o[f]=edit[f];
+  for(const f of['st','s','e','hol','xp','pr','or'])if((edit[f]||0)!==(df[f]||0))o[f]=edit[f];
   if(o.st===undefined&&edit.st!=='work'){delete o.s;delete o.e}
   put(cur,Object.keys(o).length?o:null);close()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
